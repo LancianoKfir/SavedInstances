@@ -1260,6 +1260,9 @@ function SI:updateSpellTip(spellID)
   SI.db.spelltip = SI.db.spelltip or {}
   SI.db.spelltip[spellID] = SI.db.spelltip[spellID] or {}
 
+  -- aura tooltips can't be queried while auras are secret, keep the cached text
+  if C_Secrets.ShouldAurasBeSecret() then return end
+
   local auraInfo = C_UnitAuras.GetPlayerAuraBySpellID(spellID)
   if auraInfo and auraInfo.auraInstanceID then
     local data = C_TooltipInfo.GetUnitDebuffByAuraInstanceID('player', auraInfo.auraInstanceID)
